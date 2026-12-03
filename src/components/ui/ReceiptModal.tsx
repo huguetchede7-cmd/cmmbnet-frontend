@@ -116,7 +116,7 @@ export default function ReceiptModal({ data, onClose }: Props) {
             </table>
             ${detailsHTML}
             <div class="signatures">
-              <div>Signature du client</div>
+              <div>Signature du membre</div>
               <div>Signature de l'agent</div>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function ReceiptModal({ data, onClose }: Props) {
           </style>
         </head>
         <body>
-          ${exemplaire("COPIE CLIENT")}
+          ${exemplaire("COPIE MEMBRE")}
           <div class="cut">✂ découper ici</div>
           ${exemplaire("COPIE AGENCE (ARCHIVE)")}
         </body>
@@ -174,41 +174,16 @@ export default function ReceiptModal({ data, onClose }: Props) {
     `;
   };
 
-  const handlePrint = () => {
-    const iframe = iframeRef.current;
-    if (!iframe) return;
-
-    const imgElement = document.querySelector("#receipt-preview-img") as HTMLImageElement;
-
-    const convertToBase64 = (img: HTMLImageElement): string => {
-      const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth || 200;
-      canvas.height = img.naturalHeight || 80;
-      const ctx = canvas.getContext("2d");
-      ctx?.drawImage(img, 0, 0);
-      return canvas.toDataURL("image/jpeg");
-    };
-
-    const logoBase64 = imgElement ? convertToBase64(imgElement) : "";
-
-    const doc = iframe.contentDocument || iframe.contentWindow?.document;
-    if (!doc) return;
-
-    doc.open();
-    doc.write(getReceiptHTML(logoBase64));
-    doc.close();
-
-    setTimeout(() => {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-    }, 500);
+    const handlePrint = () => {
+    const frame = iframeRef.current?.contentWindow;
+    if (!frame) return;
+    frame.focus();
+    frame.print();
   };
 
-  return (
+    return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <iframe ref={iframeRef} style={{ display: "none" }} title="print-frame" />
-
-      <div className="bg-white rounded-lg w-full max-w-lg shadow-2xl">
+      <div className="bg-white rounded-lg w-full max-w-4xl max-h-[95vh] flex flex-col shadow-2xl">
         <div className="flex justify-between items-center px-6 py-4 border-b">
           <h2 className="font-semibold text-gray-700">Aperçu du reçu</h2>
           <div className="flex gap-2">
@@ -226,94 +201,17 @@ export default function ReceiptModal({ data, onClose }: Props) {
           </div>
         </div>
 
-        <div className="p-6 space-y-4">
-          <div className="text-center space-y-2 border-b pb-4">
-            <img
-              id="receipt-preview-img"
-              src={logoCMMB}
-              alt="CMMB"
-              className="h-14 mx-auto object-contain"
-            />
-            <p className="text-xs text-gray-500">Caisse du Mouvement Mutualiste Béninois</p>
-            <h1 className="text-lg font-bold tracking-wide text-gray-800 uppercase">
-              {typeLabel(data.type)}
-            </h1>
-            <p className="text-xs text-gray-400">Date : {new Date(data.date).toLocaleDateString("fr-FR")}</p>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-xs font-semibold text-gray-500 uppercase">Membre</p>
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              <div>
-                <p className="text-gray-500">Nom & Prénom</p>
-                <p className="font-medium">{data.nom} {data.prenom}</p>
-              </div>
-              <div>
-                <p className="text-gray-500">N° Compte</p>
-                <p className="font-medium">{data.numero_compte}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t pt-3 space-y-2">
-            {(data.type === "depot" || data.type === "retrait") && (
-              <>
-                <p className="text-xs font-semibold text-gray-500 uppercase">Détails de l'opération</p>
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div>
-                    <p className="text-gray-500">N° Transaction</p>
-                    <p className="font-medium">{data.numero_transaction}</p>
-                  </div>
-                  <div>
-                    <p className="text-gray-500">Mode de paiement</p>
-                    <p className="font-medium">{modePaiementLabel[data.mode_paiement ?? ""] ?? data.mode_paiement}</p>
-                  </div>
-                  <div>
-                    <p className="text-gray-500">Montant</p>
-                    <p className={`font-bold text-base ${data.type === "depot" ? "text-green-700" : "text-red-600"}`}>
-                      {data.type === "depot" ? "+" : "-"}{Number(data.montant).toLocaleString()} FCFA
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-gray-500">Solde après opération</p>
-                    <p className="font-bold text-base text-blue-700">
-                      {Number(data.solde_apres).toLocaleString()} FCFA
-                    </p>
-                  </div>
-                </div>
-              </>
-            )}
-
-            {data.type === "compte" && (
-              <>
-                <p className="text-xs font-semibold text-gray-500 uppercase">Détails du compte</p>
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div>
-                    <p className="text-gray-500">Type de compte</p>
-                    <p className="font-medium">
-                      {data.type_compte === "epargne_ordinaire" ? "Épargne ordinaire" : "Épargne à terme"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-gray-500">Date d'ouverture</p>
-                    <p className="font-medium">{new Date(data.date_ouverture!).toLocaleDateString("fr-FR")}</p>
-                  </div>
-                  <div>
-                    <p className="text-gray-500">Solde initial</p>
-                    <p className="font-bold text-green-700">{Number(data.solde_initial).toLocaleString()} FCFA</p>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-
-          <div className="border-t pt-3 text-center text-xs text-gray-400 space-y-1">
-            <p>Ce reçu est généré automatiquement par le système Cmmbnet</p>
-            <p>CMMB — Caisse du Mouvement Mutualiste Béninois</p>
-            <p>L'impression produit deux exemplaires : copie client et copie agence.</p>
-          </div>
+        <div className="overflow-auto bg-gray-100 p-4 flex justify-center">
+          <iframe
+            ref={iframeRef}
+            title="Aperçu du reçu"
+            srcDoc={getReceiptHTML(logoCMMB)}
+            style={{ width: "210mm", height: "297mm", border: "none", background: "#fff" }}
+            className="shadow"
+          />
         </div>
       </div>
     </div>
   );
+  
 }
