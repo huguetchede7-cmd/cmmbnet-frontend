@@ -39,6 +39,14 @@ const modePaiementLabel: Record<string, string> = {
   cheque: "Chèque",
 };
 
+const esc = (v: unknown): string =>
+  String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export default function ReceiptModal({ data, onClose }: Props) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
@@ -55,9 +63,9 @@ export default function ReceiptModal({ data, onClose }: Props) {
           <table>
             <tr>
               <td class="label">N° Transaction</td>
-              <td class="value">${data.numero_transaction ?? "-"}</td>
+              <td class="value">${esc(data.numero_transaction ?? "-")}</td>
               <td class="label">Mode de paiement</td>
-              <td class="value">${modePaiementLabel[data.mode_paiement ?? ""] ?? data.mode_paiement ?? "-"}</td>
+              <td class="value">${esc(modePaiementLabel[data.mode_paiement ?? ""] ?? data.mode_paiement ?? "-")}</td>
             </tr>
             <tr>
               <td class="label">Montant</td>
@@ -109,9 +117,9 @@ export default function ReceiptModal({ data, onClose }: Props) {
             <table>
               <tr>
                 <td class="label">Nom & Prénom</td>
-                <td class="value">${data.nom} ${data.prenom}</td>
+                <td class="value">${esc(data.nom)} ${esc(data.prenom)}</td>
                 <td class="label">N° Compte</td>
-                <td class="value">${data.numero_compte}</td>
+                <td class="value">${esc(data.numero_compte)}</td>
               </tr>
             </table>
             ${detailsHTML}

@@ -138,7 +138,7 @@ export default function ParametresPage() {
       setShowFormModal(false);
       fetchUtilisateurs();
     } catch (error) {
-      apiService.handleError(error as string);
+      apiService.handleError((error as Error).message);
     } finally { setSaving(false); }
   };
 
