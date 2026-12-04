@@ -54,7 +54,6 @@ export default function ParametresPage() {
   const [passwordError, setPasswordError] = useState("");
   const [passwordSuccess, setPasswordSuccess] = useState("");
   const [savingPassword, setSavingPassword] = useState(false);
-  const [showSecPwd, setShowSecPwd] = useState(false);
 
   const fetchUtilisateurs = async () => {
     setLoading(true);
@@ -380,7 +379,6 @@ export default function ParametresPage() {
             <div>
               <label className="text-sm font-medium">Mot de passe actuel</label>
               <PasswordInput
-                type={showSecPwd ? "text" : "password"}
                 wrapperClassName="mt-1"
                 placeholder="Mot de passe actuel"
                 value={currentPassword}
@@ -390,7 +388,6 @@ export default function ParametresPage() {
             <div>
               <label className="text-sm font-medium">Nouveau mot de passe</label>
               <PasswordInput
-                type={showSecPwd ? "text" : "password"}
                 wrapperClassName="mt-1"
                 placeholder="Nouveau mot de passe (min. 8 caractères)"
                 value={newPassword}
@@ -400,14 +397,12 @@ export default function ParametresPage() {
             <div>
               <label className="text-sm font-medium">Confirmer le nouveau mot de passe</label>
               <PasswordInput
-                type={showSecPwd ? "text" : "password"}
                 wrapperClassName="mt-1"
                 placeholder="Confirmer le mot de passe"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
               />
             </div>
-<button type="button" onClick={() => setShowSecPwd(!showSecPwd)} className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">{showSecPwd ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}{showSecPwd ? "Masquer les mots de passe" : "Afficher les mots de passe"}</button>
             {passwordError && <p className="text-red-500 text-sm">{passwordError}</p>}
             {passwordSuccess && <p className="text-green-600 text-sm">{passwordSuccess}</p>}
             <Button
