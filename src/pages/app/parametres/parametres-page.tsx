@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import {
   SettingsIcon, PlusIcon, Trash2Icon, ShieldIcon,
   UserIcon, EyeIcon, EyeOffIcon, BuildingIcon, KeyIcon,
@@ -378,9 +379,9 @@ export default function ParametresPage() {
           <CardContent className="space-y-4 max-w-md">
             <div>
               <label className="text-sm font-medium">Mot de passe actuel</label>
-              <Input
+              <PasswordInput
                 type={showSecPwd ? "text" : "password"}
-                className="mt-1"
+                wrapperClassName="mt-1"
                 placeholder="Mot de passe actuel"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -388,9 +389,9 @@ export default function ParametresPage() {
             </div>
             <div>
               <label className="text-sm font-medium">Nouveau mot de passe</label>
-              <Input
+              <PasswordInput
                 type={showSecPwd ? "text" : "password"}
-                className="mt-1"
+                wrapperClassName="mt-1"
                 placeholder="Nouveau mot de passe (min. 8 caractères)"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
@@ -398,9 +399,9 @@ export default function ParametresPage() {
             </div>
             <div>
               <label className="text-sm font-medium">Confirmer le nouveau mot de passe</label>
-              <Input
+              <PasswordInput
                 type={showSecPwd ? "text" : "password"}
-                className="mt-1"
+                wrapperClassName="mt-1"
                 placeholder="Confirmer le mot de passe"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}

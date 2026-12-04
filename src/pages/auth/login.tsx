@@ -6,6 +6,7 @@ import * as z from 'zod';
 import { useAuth } from '@/lib/auth';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { FormInputHelper } from '@/helpers/FormInputHelper.ts';
 import ButtonWithLoading from '@/components/ui/button-with-loading';
 import apiService from '@/api/apiService';
@@ -89,8 +90,7 @@ export function LoginPage() {
                         <Label htmlFor="password">Mot de passe</Label>
                         <FormControl className="grid gap-3">
 
-                          <Input
-                            type="password"
+                          <PasswordInput
                             className={`${FormInputHelper.getInputBorderClass(form, "password", field.value)} rounded`}
                             placeholder="Mot de passe" {...field} />
                         </FormControl>
