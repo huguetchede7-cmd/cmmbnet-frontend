@@ -22,7 +22,8 @@ const apiRoutes = {
             },
             profile: {
                 detail: "/admin/app/detail",
-                logout: "/admin/app/auth/logout"
+                logout: "/admin/app/auth/logout",
+                changePassword: "/admin/app/auth/password"
             },
             bannersImages: {
                 list: "/admin/app/banners",

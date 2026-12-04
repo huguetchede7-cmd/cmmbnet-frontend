@@ -195,8 +195,8 @@ export default function ParametresPage() {
     try {
       await apiService.put(
         {
-          url: `${apiRoutes.admin.app.administrator.update}/${(user as any)?.id}`,
-          body: { password: newPassword },
+          url: apiRoutes.admin.app.profile.changePassword,
+          body: { current_password: currentPassword, new_password: newPassword },
         },
         { userToken: user?.token ?? "" }
       );
@@ -205,7 +205,12 @@ export default function ParametresPage() {
       setNewPassword("");
       setConfirmPassword("");
     } catch (error) {
-      setPasswordError("Erreur lors de la modification du mot de passe.");
+      let msg = "Erreur lors de la modification du mot de passe.";
+      try {
+        const r = JSON.parse((error as Error).message);
+        msg = r?.errors?.current_password ?? r?.errors?.new_password ?? (r?.message || msg);
+      } catch { /* garder le message par défaut */ }
+      setPasswordError(msg);
     } finally { setSavingPassword(false); }
   };
 
