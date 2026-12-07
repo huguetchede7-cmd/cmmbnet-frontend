@@ -113,6 +113,7 @@ export function LoginPage() {
                 </Form>
               </CardContent>
             </Card>
+            <p className="mt-4 text-center text-xs text-muted-foreground"><a href="/mentions-legales" className="hover:underline">Mentions légales</a> · <a href="/confidentialite" className="hover:underline">Politique de confidentialité</a></p>
           </div>
         </div>
       </div>

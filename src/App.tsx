@@ -28,6 +28,7 @@ import RapportFinancierPages from "@/pages/app/rapports/rapport-financier-pages.
 import RapportEpargnePages from "@/pages/app/rapports/rapport-epargne-pages.tsx"
 import DetailComptePage from "@/pages/app/comptes/detail-compte-pages.tsx"
 import ParametresPage from "@/pages/app/parametres/parametres-page.tsx"
+import { MentionsLegalesPage, ConfidentialitePage } from "@/pages/legal/legal-pages.tsx"
 function App() {
   return (
   <BrowserRouter>
@@ -40,6 +41,9 @@ function App() {
             <Route path="forgot-password" element={<ForgotPasswordPage />} />
             <Route path="password/reset" element={<ResetPasswordPage />} />
           </Route>
+
+          <Route path="mentions-legales" element={<MentionsLegalesPage />} />
+          <Route path="confidentialite" element={<ConfidentialitePage />} />
 
           <Route path="dashboard" element={<DashboardLayout />}>
 <Route path="home" element={<DashboardPage />} />
