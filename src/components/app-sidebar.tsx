@@ -19,7 +19,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const userSlugs: string[] = ((user as any)?.roles ?? []).map((r: any) => r?.slug ?? '');
 
-  const isAdmin = userSlugs.includes('admin') || userSlugs.length === 0;
+  const isAdmin = userSlugs.includes('admin');
   const isSavingsOfficer = userSlugs.includes('savings_officer');
   const isCashier = userSlugs.includes('cashier');
 

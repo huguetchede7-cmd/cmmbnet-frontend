@@ -315,7 +315,6 @@ export default function CreateClientPage() {
       { userToken: user?.token ?? "" }
       );
 
-console.log("response:", JSON.stringify(response));
 resetForm();
 const clientId = response?.data?.id;
 navigate(`${routeHelpers.dashboard.comptes.create}?client_id=${clientId}`);

@@ -20,7 +20,6 @@ type Transaction = {
 
 export default function HistoriquePages() {
   const { user } = useAuth();
-  console.log("USER COMPLET:", JSON.stringify(user));  // ← ajoute ici
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(false);
 

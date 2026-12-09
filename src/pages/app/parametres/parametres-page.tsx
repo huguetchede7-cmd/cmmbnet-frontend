@@ -114,7 +114,6 @@ export default function ParametresPage() {
 
   const handleSave = async () => {
     setSaving(true);
-    console.log("formData envoyé :", formData); // ← vérifier ici
     try {
       if (editUser) {
         await apiService.put(
@@ -251,7 +250,7 @@ export default function ParametresPage() {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base flex items-center gap-2">
               <ShieldIcon className="w-4 h-4 text-green-700" />
-              Collaborateurs ({utilisateurs.length})
+              {`Collaborateurs (${utilisateurs.length})`}
             </CardTitle>
             <Button onClick={openCreateModal} className="bg-green-700 hover:bg-green-800 text-white">
               <PlusIcon className="w-4 h-4 mr-2" />
