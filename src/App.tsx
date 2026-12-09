@@ -23,7 +23,6 @@ import CreateDepotPage from "@/pages/app/epargne/create-depot-pages.tsx"
 import RetraitsListesPages from "@/pages/app/epargne/retraits-listes-pages.tsx"
 import CreateRetraitPage from "@/pages/app/epargne/create-retrait-pages.tsx"
 import HistoriquePages from "@/pages/app/transactions/historique-pages.tsx"
-import CreateTransfertPage from "@/pages/app/transactions/create-transfert-pages.tsx"
 import RapportFinancierPages from "@/pages/app/rapports/rapport-financier-pages.tsx"
 import RapportEpargnePages from "@/pages/app/rapports/rapport-epargne-pages.tsx"
 import DetailComptePage from "@/pages/app/comptes/detail-compte-pages.tsx"
@@ -59,7 +58,6 @@ function App() {
   <Route path="epargne/retraits" element={<RetraitsListesPages />} />
   <Route path="epargne/retraits/create" element={<CreateRetraitPage />} />
   <Route path="transactions/historique" element={<HistoriquePages />} />
-  <Route path="transactions/transfert" element={<CreateTransfertPage />} />
   <Route path="rapports/financier" element={<RapportFinancierPages />} />
   <Route path="rapports/epargne" element={<RapportEpargnePages />} />
   <Route path="administrator" element={<AdministratorPage />} />
